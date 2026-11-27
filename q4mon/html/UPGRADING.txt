@@ -1,0 +1,7 @@
+I'll make this short and simple.
+
+If you are upgrading from a previous release -- start over from scratch.  Delete ALL your old files (yes.. that includes the cache scripts as well) and replace them with these.
+
+VERY IMPORTANT:
+Versions 2.4a or later must use qstat 2.11 or higher.
+Versions 2.3a or older must use qstat 2.09 or 2.10 only.

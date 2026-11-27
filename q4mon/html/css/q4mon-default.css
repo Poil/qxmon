@@ -1,0 +1,423 @@
+/* CSS Document for q4mon.pl */
+.greytext{color:#c3c4be}
+
+body {
+	background-image:url(../images_q4mon/bg/bg_stn.jpg);
+	background-color: #000000;
+	font-family: verdana, arial, sans-serif;
+	font-size: 10px;
+	SCROLLBAR-FACE-COLOR: #27260F;
+	SCROLLBAR-ARROW-COLOR: #D9DAD6;
+	SCROLLBAR-HIGHLIGHT-COLOR: #000000;
+	SCROLLBAR-3DLIGHT-COLOR: #1C1E0F;
+	SCROLLBAR-SHADOW-COLOR: #6B6D2E;
+	SCROLLBAR-TRACK-COLOR: #0F1009;
+	SCROLLBAR-DARKSHADOW-COLOR: #282B15;
+	MARGIN-TOP: 0px;
+}
+
+table {
+	font-size: 10px;
+	color: #c3c4be;
+}
+a{
+	color : #F6FFDC;
+	text-decoration: none;
+}
+a:hover{
+	text-decoration: underline;
+}
+
+form {
+	margin: 0px;
+	padding: 0px;
+}
+
+/* -------------------------------------------------------- */
+/****************** q4mon-spy styles ************************/
+
+/* Font color for specfic average ping times */
+/* ping = 0 */
+.pingeq0 {color: #FFFFFF;background-color: #000000}
+
+/* ping < 100 */
+.pinglt100 {color: #FFEA93;background-color: #000000}
+
+/* ping 100-200 */
+.ping100to200 {color: #FFDA46;background-color: #000000}
+
+/* ping > 200 */
+.pinggt200 {color: #FFCC00;background-color: #000000}
+
+
+/* Main table containing all servers */
+.maintable {
+	border: 1px solid #484e27;
+	background-color:#000000;
+	width: 800px;
+}
+/* Main table title (quake4 monitor */
+.maintabletitle {
+	width:800px;
+	color: #f8c806;
+	font-weight: bold;
+}
+
+/* server table */
+.servertable {
+	margin: 0px;
+	width: 750px;
+	padding: 0px;
+/*	background-image:url(../images_q4mon/q4logo.gif); */
+	background-image:url(../images_q4mon/bg/soldier.gif);
+	background-repeat:no-repeat;
+	background-position:bottom right;
+}
+
+/* Table containing name and rules tables */
+.serverinfotable {
+	background-color: #0F1009;
+	width: 270px;
+	border: 1px solid #2A2C16;
+	margin: 0px;
+	padding: 0px;
+}
+
+/* Small table containing server name */
+.servernametable {
+	table-layout:fixed;
+	background-color: #282b15;
+	border-top: 2px solid #484e27;
+	border-bottom: 2px solid #000000;
+	width: 250px;
+	font-size:12px;
+	color:#ffffff;
+	cursor:default;
+}
+
+.servernametable td {
+	text-overflow:ellipsis;
+        overflow:hidden;
+}
+
+/* Table containing server info */
+.serverrulestable {
+	background-color: #282b15;
+	border-top: 2px solid #484e27;
+	border-bottom: 2px solid #000000;
+	width: 235px;
+	color: #c3c4be;
+	cursor:default;
+	padding:2px;
+}
+.serverrulestableicons {
+	background-color: #282b15;
+	border-top: 2px solid #484e27;
+	border-left: 1px solid #484e27;
+	border-bottom: 2px solid #000000;
+	cursor:default;
+}
+
+/* Total players text below players table */
+.totalplayers {
+	color: #c3c4be;
+}
+
+/* Table containing player listings */
+.playertable {
+	background-color: #0F1009;
+	border-top: 1px solid #2A2C16;
+	border-right: 1px solid #2A2C16;
+	border-bottom: 1px solid #2A2C16;
+	border-left: 1px solid #2A2C16;
+	filter: Alpha(Opacity=90, FinishOpacity=100);
+	-moz-opacity:0.85;
+	color: #FFFFFF;
+	cursor: default;
+	margin: 0px;
+	padding: 0px;
+}
+
+/* Column titles table for player listings (Name, Clan, Ping, Frags)*/
+.playertableheader {
+	background-color: #282b15;
+	border-top: 2px solid #484e27;
+	border-bottom: 2px solid #000000;
+	color: #c3c4be;
+}
+
+.scorestrogg {
+	border:1px solid #000000;
+        background-color:#7b3b01;
+	background-image:url(../images_q4mon/misc_icons/icon_strogg.gif);
+	background-repeat: no-repeat;
+	background-position: 2px 50%;
+        color:#ffffff;
+        font-size:12px;
+        font-weight:bold;
+        text-align:right;
+        vertical-align:middle;
+        padding:1px;
+        width:42px;
+        height:23px;
+        cursor:default;
+}
+.scoremarine {
+	border:1px solid #000000;
+        background-color:#334f14;
+	background-image:url(../images_q4mon/misc_icons/icon_marine.gif);
+	background-repeat: no-repeat;
+	background-position: 2px 50%;
+        color:#ffffff;
+        font-size:12px;
+        font-weight:bold;
+        text-align:right;
+        vertical-align:middle;
+        padding:1px;
+        width:42px;
+        height:23px;
+        cursor:default;
+}
+.scoremax {
+        color:#ffffff;
+        font-size:12px;
+        font-weight:bold;
+        text-align:right;
+        vertical-align:middle;
+        padding:2px;
+        width:42px;
+        height:23px;
+        cursor:default;
+}
+
+
+/* Image of map */
+.mapimg {
+	border: 1px solid #484e27;
+}
+
+/* -------------------------------------------------------- */
+/**************** q4mon-browser styles **********************/
+
+/* --HEADER-- (cells: middle, lower left, lower center, lower right) */
+.headertable {width:100%;margin:0px;padding:0px}
+.headertable #mid {background-color:#1f230d;border-left:1px solid #000000;border-right:1px solid #000000;border-top:1px solid #000000}
+.headertable #ll {width:188px;height:55px;background-image: url(../images_q4mon/bg/header_bottom_left.gif)}
+.headertable #lc {height:55px;background-image: url(../images_q4mon/bg/header_bottom_middle.gif)}
+.headertable #lr {width:369px;height:55px;background-image: url(../images_q4mon/bg/header_bottom_right.gif);vertical-align: bottom}
+
+/* Form objects (dropdown, text area, buttons */
+.formobj {
+	background-color: #27260f;
+	color: #cbcbc7;
+	font-size: 10px;
+	border: 1px solid #6b6d2e;
+}
+
+/* Main browser table containing queries and results*/
+.mainbrowsertable {
+	background-image:url(../images_q4mon/bg/bg2.gif);
+	width:70%;
+	border: 1px solid #484e27;
+	background-color:#101306;
+	padding:0px;
+}
+
+/* The container table for query bar and misc stats */
+.querystats {
+	width:100%;
+	background-color:#080703;
+	border-bottom: 1px solid #2c2e18;
+	padding:5px;
+}
+
+/* The orange status bar */
+.querybar {
+	width: 100%;
+	color: #FFFFFF;
+	background-color:#080703;
+	font-weight: bold;
+	height: 18px;
+	vertical-align: middle;
+	border-top: 2px solid #000000;
+	cursor: default;
+}
+
+/* Div container for results table scrolling */
+.resultscontainer {
+	height : 370px;
+	overflow: auto;
+	width:892px;
+	border-bottom: 2px solid #2a2c16;
+}
+
+/* Div container for welcome message / clear results / No results */
+.defaultcontainer {
+	width:892px;
+	margin-bottom: 20px;
+	margin-top: 20px;
+}
+
+
+/* Main Results table */
+.resultstable {
+	width:872px;
+	table-layout:fixed;
+	background-color:#0f1009;
+	padding:0px;
+	cursor:default;
+}
+
+/* decoration for results table columns */
+.resultstable td{
+	color:#c3c4be;
+	border-bottom: 2px solid #000000;
+	text-overflow:ellipsis;
+	overflow:hidden;
+	white-space:nowrap;
+	padding-left:3px;
+	padding-right:3px;
+}
+
+
+/* Set max width and properties of result columns (careful if you modify */
+.serverselecttitle {text-align:center;width:0%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.favoritestitle {text-align:center;width:3%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.lockedtitle {text-align:center;width:3%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.dedicatedtitle {text-align:center;width:3%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.pbtitle {text-align:center;width:3%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.servernametitle {text-align:left;width:42%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27;padding-top:3px;padding-bottom:3px}
+.pingtitle {text-align:left;width:4%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.gltitle {text-align:center;width:4%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.tvtitle {text-align:center;width:2%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.playerstitle {text-align:left;width:7%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.gametypetitle {text-align:left;width:8%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.maptitle {text-align:left;width:11%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+.modtitle {text-align:left;width:10%;font-weight:bold;color:#c3c4be;background-color:#282b15;border-top: 2px solid #484e27}
+
+.serverselect {height:18px;vertical-align:middle;text-align:center;width:0%;padding-top:0px;padding-bottom:0px;margin:0px;}
+.favorites {text-align:center;width:3%;padding-top:1px;padding-bottom:1px;}
+.locked {text-align:center;width:3%;padding-top:1px;padding-bottom:1px;}
+.dedicated {text-align:center;width:3%;padding-top:1px;padding-bottom:1px;}
+.pb {text-align:center;width:3%;padding-top:1px;padding-bottom:1px;}
+.servername {text-align:left;width:42%;padding-top:1px;padding-bottom:1px;}
+.ping {text-align:left;width:4%;padding-top:1px;padding-bottom:1px;}
+.gl {text-align:center;width:4%;padding-top:1px;padding-bottom:1px;}
+.tv {text-align:center;width:2%;padding-top:1px;padding-bottom:1px;}
+.players {text-align:left;width:7%;padding-top:1px;padding-bottom:1px;}
+.gametype {text-align:left;width:8%;padding-top:1px;padding-bottom:1px;}
+.map {text-align:left;width:11%;padding-top:1px;padding-bottom:1px;}
+.mod {text-align:left;width:10%;padding-top:1px;padding-bottom:1px;border-right:1px solid #30341d}
+
+/* No Results Table */
+.statuswindow {
+	width:90%;
+	background-color:#0f1009;
+	border: 1px solid #2a2c16;
+	cursor:default;
+	color: #FFFFFF;
+	height: 50px;
+	vertical-align: middle;
+	text-align:center;
+	padding: 3px;
+}
+
+
+/* Mouse rollover popup server info window */
+.sipopup {
+	width: 450px;
+	height: 180px;
+	table-layout:fixed;
+	background-color: #000000;
+	border: 1px solid #7e8336;
+	filter: Alpha(Opacity=90, FinishOpacity=100);
+	-moz-opacity:0.85;
+	overflow: hidden;
+}
+.popupplayers{
+	text-align:center;
+	vertical-align:top;
+	width:30%;
+	overflow:hidden;
+	white-space:nowrap;
+	text-overflow:ellipsis;
+	padding:5px;
+}
+
+.popupinfo{
+	text-align:left;
+	vertical-align:top;
+	width:70%;
+	border-left: 1px solid #434623;
+	padding:5px;
+}
+
+/* --FOOTER-- (cells: top, top left, top middle, top right, bottom) */
+.footer {width:100%;margin:0px;padding:0px;background-color:#000000}
+.footer #top {background-color:#000000;padding:5px}
+.footer #tl {width:337px;height:60px;background-image: url(../images_q4mon/bg/footer_left.gif);background-repeat:no-repeat;background-position:top}
+.footer #tm {height:60px;background-image: url(../images_q4mon/bg/footer_middle.gif);background-repeat:repeat-x;background-position:top}
+.footer #tr {width:355px;height:60px;background-image: url(../images_q4mon/bg/footer_right.gif);background-repeat:no-repeat;background-position:top}
+.footer #tb {height:1px;border-bottom: 1px solid #2a2c16;}
+
+.generatedtime {color:#c3c4be;padding:1px}
+
+.serverlayer {
+	width:420px;
+	height: 20px;
+	background-color:#0F1009;
+	border: 1px solid #484E27;
+	cursor: default;
+	text-align:center;
+}
+
+
+
+/*  PLAYER/CLAN SEARCH PAGE */
+.search #optionbutrow {
+	width: 100%;
+	height: 35px;
+	color: #989993;
+	font-weight:bold;
+	background-color:#131707;
+}
+.search #textboxrow {
+	width: 100%;
+	height: 56px;
+	background-image:url(../images_q4mon/bg/find_textbox.gif);
+	background-repeat:no-repeat;
+	background-position:center;
+	background-color:#131707;
+}
+.search #textbox {
+	color:#d0d1cc;
+	font-weight:bold;
+	background-color:#2b2e13;
+	border:#2b2e13;
+	margin-left:65px;
+}
+.search #buttonrowtl {
+	width: 32px;
+	height: 39px;
+	background-color:#131707;
+}
+.search #buttonrowbl {
+	width: 32px;
+	height: 32px;
+	background-image:url(../images_q4mon/bg/find_bl.gif);
+	background-repeat:no-repeat;
+	background-position:bottom left;
+}
+.search #buttonrowright {
+	width: 355px;
+	height: 100%;
+	background-color:#131707;
+}
+
+
+/* ignore this */
+.D11 {
+	POSITION:absolute;
+	VISIBILITY:hidden;
+	Z-INDEX:200;
+}

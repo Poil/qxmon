@@ -1,0 +1,4 @@
+Version 0.2a (Feb 15, 2006)
+- Updated code for compatibility with qstat 2.11
+Version 0.1e (Mar 06, 2006)
+- Initial public release

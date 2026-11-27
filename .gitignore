@@ -1,0 +1,4 @@
+q3mon/html/cache/*
+q4mon/html/cache/*
+!q3mon/html/cache/.gitkeep
+!q4mon/html/cache/.gitkeep

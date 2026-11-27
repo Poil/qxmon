@@ -14,10 +14,10 @@ if ($use_geoip) {
 $cookie_expire = gmtime(time()+365*24*3600)." GMT";
 
 my(%cookies) = &getCookies();
-@favorites=split(/,/,$cookies{q3favs});
+@favorites=split(/,/,h($cookies{q3favs}));
 $favorites[0] =~ s/^null:://;
 
-$instantconnect=$cookies{q3instantconnect};
+$instantconnect=h($cookies{q3instantconnect});
 
 my $fav_count=0;
 foreach (split(/::/,$favorites[0])) {
@@ -49,23 +49,23 @@ if ($use_hires) {
 my $cgi=new CGI;
 
 # Retreive passed variables
-our $q_protocol = $cgi->param('q_protocol');
-our $q_gametype = $cgi->param('q_gametype');
-our $q_map = $cgi->param('q_map');
-our $q_sort = $cgi->param('q_sort');
-our $q_master = $cgi->param('q_master');
-our $q_showempty = $cgi->param('q_showempty');
-our $q_showfull = $cgi->param('q_showfull');
-our $q_showlocked = $cgi->param('q_showlocked');
-our $q_pureonly = $cgi->param('q_pureonly');
-our $q_pbonly = $cgi->param('q_pbonly');
-our $q_favsonly = $cgi->param('q_favsonly');
-our $q_mod = $cgi->param('q_mod');
-our $q_country = $cgi->param('q_country');
-our $q_search_type = $cgi->param('q_search_type');
-our $q_search_string = $cgi->param('q_search_string');
-our $browser_func = $cgi->param('browser_func');
-our $q_master_search = $cgi->param('q_master_search');
+our $q_protocol = h(scalar $cgi->param('q_protocol'));
+our $q_gametype = h(scalar $cgi->param('q_gametype'));
+our $q_map = h(scalar $cgi->param('q_map'));
+our $q_sort = h(scalar $cgi->param('q_sort'));
+our $q_master = h(scalar $cgi->param('q_master'));
+our $q_showempty = h(scalar $cgi->param('q_showempty'));
+our $q_showfull = h(scalar $cgi->param('q_showfull'));
+our $q_showlocked = h(scalar $cgi->param('q_showlocked'));
+our $q_pureonly = h(scalar $cgi->param('q_pureonly'));
+our $q_pbonly = h(scalar $cgi->param('q_pbonly'));
+our $q_favsonly = h(scalar $cgi->param('q_favsonly'));
+our $q_mod = h(scalar $cgi->param('q_mod'));
+our $q_country = h(scalar $cgi->param('q_country'));
+our $q_search_type = h(scalar $cgi->param('q_search_type'));
+our $q_search_string = h(scalar $cgi->param('q_search_string'));
+our $browser_func = h(scalar $cgi->param('browser_func'));
+our $q_master_search = h(scalar $cgi->param('q_master_search'));
 
 # format wildcards for regexp
 if ($q_map) {
@@ -468,6 +468,7 @@ if ($browser_func eq "GET NEW LIST" || $browser_func eq "SEARCH") {
 			    next;
 			}
 			$var_name =~ tr/A-Z/a-z/;
+			next unless qx_rule_ok($var_name);
 			${$var_name} = $var_value;
 		    }
 		}
@@ -912,6 +913,7 @@ foreach (@server_array_sorted) {
     $hostname_colored_js = $hostname_colored;
     $hostname_colored_js =~ s/\"//g;
     $hostname_colored_js =~ s/\'//g;
+    $hostname_colored_js =~ s/\\//g;
     # Format player colors
     for (split(/~,~/,$players_hash{"$server_address_final"})) {
 	split/,,/;

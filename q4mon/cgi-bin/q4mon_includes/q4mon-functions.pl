@@ -476,7 +476,7 @@ sub parseQueryResults {
 	    open (HAN, "< $browser_cache") || die "Error opening $browser_cache: $!\n";
 	    foreach (<HAN>) {
 		chomp;
-		push(@query_results, "$_");
+		push(@query_results, h($_));
 	    }
 	    close (HAN);
 	} else {
@@ -484,15 +484,15 @@ sub parseQueryResults {
 		# No need to wait for entire master list to find a few favorites.
 		# Lets do individual queries.
 		foreach (split(/::/,$favorites[0])) {
-		    my @temp_query=split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q4s @{[qsafe($_)]} -raw ,,`);
+		    my @temp_query=map { h($_) } split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q4s @{[qsafe($_)]} -raw ,,`);
 		    foreach (@temp_query) {
-			push(@query_results, "$_");
+			push(@query_results, h($_));
 		    }
 		    # Add empty element to emulate -q4m query
 		    push(@query_results, "");
 		}
 	    } else {
-		@query_results = split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q4m @{[qsafe($q_master)]} -raw ,,`);
+		@query_results = map { h($_) } split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q4m @{[qsafe($q_master)]} -raw ,,`);
 	    }
 	}
     } elsif ($_[0] eq "SEARCH") {
@@ -500,10 +500,10 @@ sub parseQueryResults {
 	# Should we use results list file or query on-the-fly?
 	if ($q_master_search eq "Local Cache") {
 	    open (HAN, "< $browser_cache") || die "Error opening $browser_cache: $!\n";
-	    @temp_list = <HAN>;
+	    @temp_list = map { h($_) } <HAN>;
 	    close (HAN);
 	} else {
-	    @temp_list = split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q4m @{[qsafe($q_master_search)]} -raw ,,`);
+	    @temp_list = map { h($_) } split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q4m @{[qsafe($q_master_search)]} -raw ,,`);
 	}
 
 	our $serverline = 1;
@@ -736,4 +736,31 @@ return 1;
 
 # Only hostnames, ip:port and protocol numbers may reach the shell (blocks command injection).
 sub qsafe { my $v = shift; return (defined $v && $v =~ /\A[A-Za-z0-9.:-]+\z/) ? $v : q{""}; }
+
+# HTML-escape a value before it is written into a page (blocks XSS). Entities
+# already produced by qstat -htmlmode are left alone, so escaping twice is harmless.
+sub h {
+    my $v = shift;
+    return '' unless defined $v;
+    $v =~ s/&(?![#a-zA-Z0-9]+;)/&amp;/g;
+    $v =~ s/</&lt;/g;
+    $v =~ s/>/&gt;/g;
+    $v =~ s/"/&quot;/g;
+    $v =~ s/'/&#39;/g;
+    return $v;
+}
+
+# Server rules become Perl variables (${$var_name} = ...). A game server must not
+# be able to overwrite these settings, several of which are printed inside JavaScript.
+our %qx_protected = map { $_ => 1 } qw(
+    background_row_active background_row_blue background_row_marine background_row_red
+    background_row_spec background_row_strogg browser_cache browser_custom_message
+    browser_def_rowcolor browser_mo_highlight browser_modcolor browser_onclick_selected
+    browser_tbl_brd cookie_domain cookie_path cookie_expire geoip_city_dat geoip_isp_dat
+    highlight_row highlight_row_active highlight_row_blue highlight_row_marine
+    highlight_row_red highlight_row_spec highlight_row_strogg nametitles qx_version
+    server_full_color sorted_txtcolor stylesheet use_geoip use_hires browser_func
+    instantconnect
+);
+sub qx_rule_ok { my $n = shift; return $n =~ /\A[a-z][a-z0-9_]*\z/ && !$qx_protected{$n} && $n !~ /\Aq_/; }
 1;

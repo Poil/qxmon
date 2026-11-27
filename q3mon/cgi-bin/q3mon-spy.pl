@@ -26,10 +26,10 @@ if ($use_geoip) {
 $cookie_expire = gmtime(time()+365*24*3600)." GMT";
 
 my(%cookies) = &getCookies();
-@favorites=split(/,/,$cookies{q3favs});
+@favorites=split(/,/,h($cookies{q3favs}));
 $favorites[0] =~ s/^null:://;
 
-$instantconnect=$cookies{q3instantconnect};
+$instantconnect=h($cookies{q3instantconnect});
 
 my $fav_count=0;
 foreach (split(/::/,$favorites[0])) {
@@ -115,7 +115,7 @@ foreach (@quake3servers) {
     ($sv_currplayers,$sv_maxclients,$sv_privateclients,$sv_pubslots)="0";
 
     # Run qstat and split results into 3 groups
-    @_ = split(/\n/,`$QstatPath -R -P -carets -cn -tsw -q3s @{[qsafe($_)]} -raw ,,`);
+    @_ = map { h($_) } split(/\n/,`$QstatPath -R -P -carets -cn -tsw -q3s @{[qsafe($_)]} -raw ,,`);
     $GeneralLine = shift(@_);
     $RulesLine = shift(@_);
     @PlayerLines = @_;
@@ -159,6 +159,7 @@ foreach (@quake3servers) {
 	if (($var_name, $var_value) = split /=/) {
 	    $var_name =~ tr/A-Z/a-z/;
 	    $var_name =~ s/^\.//;
+	    next unless qx_rule_ok($var_name);
 	    ${$var_name} = $var_value; # create a variable with the name given
 	    #What info can we play with?:
 	    if ($DEBUG) {    

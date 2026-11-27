@@ -5,8 +5,8 @@ require "./config.pl";
 use CGI;
 my $cgi=new CGI;
 # Retreive passed variables
-our $q_gnname = $cgi->param('q_gnname');
-our $q_func = $cgi->param('q_func');
+our $q_gnname = h(scalar $cgi->param('q_gnname'));
+our $q_func = h(scalar $cgi->param('q_func'));
 
 print $cgi->header();
 print qq!

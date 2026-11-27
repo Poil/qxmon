@@ -18,11 +18,11 @@ The original archives came with **no license file**; the README only says the so
 - **Perl 5.12+ compatibility:** the parsers used `split(/,,/, $_)` in scalar or void context to fill `@_` implicitly. Perl removed that behaviour, so every query scanned the servers and then showed "NO SERVERS WERE FOUND". These calls are now `@_ = split(...)`.
 - **Command injection:** `q_master`, `q_master_search`, `q_protocol`, the favorites cookie and the spy server list were interpolated into the `qstat` shell command unchecked, so a crafted URL could run any command as the web server user. Every value now goes through `qsafe()` (in `*_includes/*-functions.pl`), which accepts only hostnames, `ip:port` and protocol numbers.
 - **Cache path:** `$browser_cache` points to the real cache directory under `html/`.
+- **Cross-site scripting (XSS):** request parameters (`q_map`, `q_mod`, `q_country`, `q_gnname`, …), the favorites cookie, and everything returned by game servers (names, rules, players) were written into the pages unescaped. Everything is now HTML-escaped where it enters the scripts: request parameters and cookies when they are read, qstat output and cache files line by line, all with the `h()` helper. Entities produced by `qstat -htmlmode` are not escaped twice.
+- **Rule variables:** the scripts turn every server rule into a Perl variable (`${$var_name} = ...`). A rogue game server could overwrite the app's own settings, some of which are printed inside JavaScript (`$cookie_domain`), or Perl's special variables. `qx_rule_ok()` now accepts only plain lowercase names, and rejects the settings listed in `%qx_protected` and any `q_*` request variable.
 
 ### Known issues
 
-- Some request values (for example the map filter) are printed back into the page without HTML escaping, so crafted links can inject script into the page (XSS).
-- Server names and rules returned by game servers are shown without HTML escaping, and the scripts turn every rule into a Perl variable (`${$var_name} = ...`). A rogue game server can therefore inject script into the spy page or overwrite lowercase settings such as `$browser_custom_message`.
 - Under `ScriptAlias`, **every** file in the cgi-bin folders runs as a program: configs, includes, `bin/update_cachefile.pl`, and any backup copy (`*.bak`, `*.old`) you leave there. Keep backups out of cgi-bin, and only allow the entry points (see installation step 4).
 - The pages reference long-gone services: Google Analytics `urchin.js`, Xfire, Qtracker, and some master servers.
 

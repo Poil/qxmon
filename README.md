@@ -23,7 +23,7 @@ The original archives came with **no license file**; the README only says the so
 
 ### Known issues
 
-- Under `ScriptAlias`, **every** file in the cgi-bin folders runs as a program: configs, includes, `bin/update_cachefile.pl`, and any backup copy (`*.bak`, `*.old`) you leave there. Keep backups out of cgi-bin, and only allow the entry points (see installation step 4).
+- Under `ScriptAlias`, **every** file in the cgi-bin folders runs as a program: configs, includes, `bin/update_cachefile.pl`, and any backup copy (`*.bak`, `*.old`) you leave there. Keep backups out of cgi-bin, and only allow the entry points (see installation step 5).
 - The pages reference long-gone services: Google Analytics `urchin.js`, Xfire, Qtracker, and some master servers.
 
 ## Layout
@@ -61,7 +61,7 @@ The original install instructions are in [q3mon/README.md](q3mon/README.md) and 
    - the image, CSS and script URLs;
    - your own server list (`@quake3servers` / `@quake4servers`).
 
-4. **Serve the static files** at `/q3mon` and `/q4mon` if they are not under your DocumentRoot:
+4. **Serve the static files** at `/q3mon` and `/q4mon` if they are not under your DocumentRoot. Add this to the site's `<VirtualHost>`:
    ```apache
    Alias /q3mon /var/www/html/q3mon
    Alias /q4mon /var/www/html/q4mon
@@ -69,20 +69,29 @@ The original install instructions are in [q3mon/README.md](q3mon/README.md) and 
        Options -Indexes
        Require all granted
    </Directory>
-   # Only the entry points may run; configs, includes and bin/ stay private
+   ```
+
+5. **Lock down cgi-bin.** Under `ScriptAlias` every file in these folders runs as a program, so allow only the entry points. Debian's `/cgi-bin/` alias (`serve-cgi-bin.conf`) is global, so make this a global config too: it then covers every virtual host. Create `/etc/apache2/conf-available/qmon-cgi.conf`:
+   ```apache
+   # q3mon/q4mon: only the entry points may run as CGI; configs, includes and bin/ stay private
    <Directory ~ "^/usr/lib/cgi-bin/q[34]mon">
        Require all denied
-       <FilesMatch "^(index\.cgi|q[34]mon-(browser|spy|nm)\.pl|favicon\.ico)$">
+       <FilesMatch "^(|q[34]mon|index\.cgi|q[34]mon-(browser|spy|nm)\.pl)$">
            Require all granted
        </FilesMatch>
    </Directory>
    ```
+   The empty alternative and `q[34]mon` in the pattern let the folder URLs `/cgi-bin/q3mon/` and `/cgi-bin/q4mon/` through: Apache checks a folder request against the folder's own name before serving `index.cgi`. Then enable it:
+   ```sh
+   sudo a2enconf qmon-cgi && sudo apache2ctl configtest && sudo systemctl reload apache2
+   ```
+   Check: `curl -s -o /dev/null -w '%{http_code}\n' https://your.site/cgi-bin/q4mon/config.pl` must print `403`.
 
-5. **Refresh the "Local Cache" list** with cron. Without it, the cached list goes stale.
+6. **Refresh the "Local Cache" list** with cron. Without it, the cached list goes stale.
    ```
    # /etc/cron.d/qmon-cache
    */5 * * * *  root  /usr/bin/perl /usr/lib/cgi-bin/q4mon/bin/update_cachefile.pl >/dev/null 2>&1
    */10 * * * * root  /usr/bin/perl /usr/lib/cgi-bin/q3mon/bin/update_cachefile.pl >/dev/null 2>&1
    ```
 
-6. **Open** `/cgi-bin/q3mon/q3mon-browser.pl` and `/cgi-bin/q4mon/q4mon-browser.pl`.
+7. **Open** `/cgi-bin/q3mon/q3mon-browser.pl` and `/cgi-bin/q4mon/q4mon-browser.pl`.

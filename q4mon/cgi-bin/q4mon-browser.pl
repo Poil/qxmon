@@ -655,7 +655,7 @@ if (!$browser_func || $browser_func eq "CLEAR RESULTS") {
 	    <a href="http://www.qxmon.net/"><img src="$ImageURL/logo/qxmon_88x31.gif" border="0" alt="qxmon" /></a><br />
 	    <a href="http://www.dev1ance.net/" target="_blank"><img src="http://www.dev1ance.net/images/linkto/dv1-88x31.gif" border="0" alt="dv1" style="margin-top:5px" /></a>
 	    <div style="margin-top:10px;border-top:1px solid $browser_tbl_brd"><span class="greytext"><a href="../q3mon/q3mon-browser.pl">Switch to Q3mon</a></span></div>
-	    <br /><span class="greytext">Q4mon is available to download <a href="http://www.dev1ance.net/download/" target="_blank">here</a>.</span>
+	    <br /><span class="greytext">Q4mon is available to download <a href="https://github.com/Poil/qxmon" target="_blank">here</a>.</span>
 	    </td>
             <td><div align="left"><span class="greytext">Q4mon est un navigateur de serveur quake 4 ainsi qu'un outil de surveillance de serveur &eacute;crit en Perl et utilisant le logiciel qstat.  Il est enti&egrave;rement web et ne requiert pas de t&eacute;l&eacute;chargement pour assumer sa fonction; en supposant que vous avez JavaScript et les cookies d'activ&eacute;s.  Vous devrez, toutefois, t&eacute;l&eacute;charger un logiciel de lancement de jeu si vous d&eacute;sirez joindre une partie depuis cette page (voir ci dessous). Le logiciel est en &eacute;volution constante, vous pouvez rencontrer al&eacute;atoirement des hoquets ou regurgitations, mais la plupart du temps elle fonctionne plut&ocirc;t bien et devrait r&eacute;pondre &agrave; vos besoins.</span><br /><br />
 	    <b>Queries</b>:<br /><span class="greytext">Interroger le serveur ma&icirc;tre prend un peu de temps, mais le r&eacute;sultat sera transmis en temps r&eacute;el. Ces requ&ecirc;tes partent en timeout au bout de 60 secondes et peuvent tr&egrave;s bien &ecirc;tre tr&egrave;s longue, alors merci de patienter.  La liste 'Favorites Only' sera toutefois bien plus rapide, car vous interrogez chaque serveur individuellement plut&ocirc;t qu'interroger la liste provenant du serveur ma&icirc;tre.</span><br /><br />Pour des r&eacute;sultat plus rapide - interroger le <i>Local Cache</i>, si l'administration l'a activ&eacute;.<br />!;
@@ -1181,7 +1181,7 @@ print qq!</td>
           </tr>
         </table>
     <table cellpadding="0" cellspacing="0" border="0" style="background-color:#282b15;padding:4px;border: 1px solid #000000;width:100%;"><tr><td><\!-- good place for ads -->&nbsp;</td><td align="right">
-    Q4mon v$version by slackX<br /><a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a>
+    Q4mon v$version by slackX<br /><a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a><br />Source: <a href="https://github.com/Poil/qxmon" target="_blank">github.com/Poil/qxmon</a>
     </td></tr></table>
     </td>
     </tr>

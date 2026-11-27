@@ -1126,7 +1126,7 @@ print qq!
     <br>
     <br>
     <div align="center" style="width:80%;border-bottom:1px solid $browser_mo_highlight;"><b>Q4mon v$version</b></div>
-    <div align="right">slackX : <a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a></div>
+    <div align="right">slackX : <a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a><br>Source: <a href="https://github.com/Poil/qxmon" target="_blank">github.com/Poil/qxmon</a></div>
 </td></tr></table>
     <br />
     <br /> 

@@ -632,7 +632,7 @@ if (!$browser_func || $browser_func eq "CLEAR RESULTS") {
 	    <a href="http://www.qxmon.net/"><img src="$ImageURL/logo/qxmon_88x31.gif" border="0"></a>
 	    <a href="http://www.dev1ance.net/" target="_blank"><img src="http://www.dev1ance.net/images/linkto/dv1-88x31.gif" border="0" style="margin-top:5px"></a><br>
 	    <div style="margin-top:10px;border-top:1px solid $browser_tbl_brd"><span class="greytext"><a href="../q4mon/q4mon-browser.pl">Switch to Q4mon</a></span></div>
-	    <br><span class="greytext">Q3mon is available to download <a href="http://www.dev1ance.net/download/" target="_blank">here</a>.</span>
+	    <br><span class="greytext">Q3mon is available to download <a href="https://github.com/Poil/qxmon" target="_blank">here</a>.</span>
 	    </td>
             <td><div align="left" style="padding-left:5px"><span class="greytext">Q3mon is a quake 3 game browser and server monitor written in Perl using a qstat back-end.  It is entirely web based and requires no downloads to function; assuming that you have both JavaScript and cookies enabled.  You will, however, be required to download a game launcher if you intend to join a server (see below). Q3mon has just been ported from Q4mon and will most likely have a few bugs here n there.</span><br><br>
 	    <b>Queries</b>:<br><span class="greytext">Querying a master server may take some time, but the results will be returned in real-time.  These queries are set to timeout after 60 seconds and may very well take that long, so please be patient.  'Favorites Only' listings will be quite fast however, as you will be querying individual servers rather than processing the entire master list.</span><br><br>For fastest results - query the <i>Local Cache</i>, providing the administrator has enabled it.<br>!;
@@ -1112,7 +1112,7 @@ print qq!</td>
           </tr>
         </table>
     <table cellpadding="0" cellspacing="0" border="0" style="color:#ffffff;padding:4px;border: 1px solid #000000;width:100%;background-color:#180200"><tr><td>&nbsp;</td><td align="right">
-    Q3mon v$qx_version by slackX<br><a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a>
+    Q3mon v$qx_version by slackX<br><a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a><br>Source: <a href="https://github.com/Poil/qxmon" target="_blank">github.com/Poil/qxmon</a>
     </td></tr></table>
     </td>
     </tr>

@@ -851,7 +851,7 @@ print qq!
     <br>
     <br>
     <div align="center" style="width:80%;border-bottom:1px solid $browser_mo_highlight;color:#ffffff;">Q3mon v$qx_version</div>
-    <div align="right" style="color:#ffffff">slackX : <a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a></div>
+    <div align="right" style="color:#ffffff">slackX : <a href="http://www.dev1ance.net/" target="_blank">http://www.dev1ance.net/</a><br>Source: <a href="https://github.com/Poil/qxmon" target="_blank">github.com/Poil/qxmon</a></div>
     </td></tr></table>
     </center>
     </BODY>

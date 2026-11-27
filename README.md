@@ -22,6 +22,8 @@ The original archives came with **no license file**; the README only says the so
 ### Known issues
 
 - Some request values (for example the map filter) are printed back into the page without HTML escaping, so crafted links can inject script into the page (XSS).
+- Server names and rules returned by game servers are shown without HTML escaping, and the scripts turn every rule into a Perl variable (`${$var_name} = ...`). A rogue game server can therefore inject script into the spy page or overwrite lowercase settings such as `$browser_custom_message`.
+- Under `ScriptAlias`, **every** file in the cgi-bin folders runs as a program: configs, includes, `bin/update_cachefile.pl`, and any backup copy (`*.bak`, `*.old`) you leave there. Keep backups out of cgi-bin, and only allow the entry points (see installation step 4).
 - The pages reference long-gone services: Google Analytics `urchin.js`, Xfire, Qtracker, and some master servers.
 
 ## Layout
@@ -33,7 +35,7 @@ q4mon/cgi-bin/   same for Quake 4 (config.pl, q4mon-*.pl)
 q4mon/html/      static files served at /q4mon/
 ```
 
-The original install instructions are in `q3mon/html/README.txt` and `q4mon/html/README.txt`.
+The original install instructions are in [q3mon/README.md](q3mon/README.md) and [q4mon/README.md](q4mon/README.md). The author's `CHANGES.txt` files are in `q3mon/html/` and `q4mon/html/`.
 
 ## Installation (Debian/Ubuntu, Apache)
 
@@ -66,6 +68,13 @@ The original install instructions are in `q3mon/html/README.txt` and `q4mon/html
    <Directory ~ "^/var/www/html/q[34]mon">
        Options -Indexes
        Require all granted
+   </Directory>
+   # Only the entry points may run; configs, includes and bin/ stay private
+   <Directory ~ "^/usr/lib/cgi-bin/q[34]mon">
+       Require all denied
+       <FilesMatch "^(index\.cgi|q[34]mon-(browser|spy|nm)\.pl|favicon\.ico)$">
+           Require all granted
+       </FilesMatch>
    </Directory>
    ```
 

@@ -1,7 +1,7 @@
 sub select_mod {
     my @mod;
     foreach (@server_array_sorted) {
-        split(/,,/,$_);
+        @_ = split(/,,/,$_);
         push(@mod,$_[11]);
     }
     my @uniq = keys %{{ map { $_ => 1 } @mod }};
@@ -156,7 +156,7 @@ sub ReadParse {
 }
 
 sub FilterBrowserResults {
-    split(/,,/,$temp_element_value);
+    @_ = split(/,,/,$temp_element_value);
 
     # If we're searching skip filters
     if ($browser_func eq "SEARCH") {
@@ -307,7 +307,7 @@ sub getmapimg {
 
 sub getgiflag {
     # Sets a country flag
-    split(/:/, $_[0]);
+    @_ = split(/:/, $_[0]);
     unless ($_[0] =~ /[aA-zZ]/g) {
 	$flag = $gi->country_code_by_addr("$_[0]").'.gif';
     } else {
@@ -391,7 +391,7 @@ sub parseQueryResults {
 		# No need to wait for entire master list to find a few favorites.
 		# Lets do individual queries.
 		foreach (split(/::/,$favorites[0])) {
-		    my @temp_query=split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q3s $_ -raw ,,`);
+		    my @temp_query=split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q3s @{[qsafe($_)]} -raw ,,`);
 		    foreach (@temp_query) {
 			push(@query_results, "$_");
 		    }
@@ -399,7 +399,7 @@ sub parseQueryResults {
 		    push(@query_results, "");
 		}
 	    } else {
-		@query_results = split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q3m,$q_protocol $q_master -raw ,,`);
+		@query_results = split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q3m,@{[qsafe($q_protocol)]} @{[qsafe($q_master)]} -raw ,,`);
 	    }
 	}
     } elsif ($_[0] eq "SEARCH") {
@@ -410,7 +410,7 @@ sub parseQueryResults {
 	    @temp_list = <HAN>;
 	    close (HAN);
 	} else {
-	    @temp_list = split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q3m,$q_protocol $q_master_search -raw ,,`);
+	    @temp_list = split (/\n/,`$QstatPath -timeout 60 -htmlmode -carets -nh -cn -tsw -u -R -P -q3m,@{[qsafe($q_protocol)]} @{[qsafe($q_master_search)]} -raw ,,`);
 	}
 
 
@@ -419,7 +419,7 @@ sub parseQueryResults {
 	our $playerline = 0;
 	foreach my $temp_query_element (@temp_list) {
 	    chomp;
-	    split(/,,/,$temp_query_element);
+	    @_ = split(/,,/,$temp_query_element);
 	    
 	    if ($_[0] eq "Q3M") {
 		push(@query_results, $temp_query_element);
@@ -608,3 +608,7 @@ sub getmodurl {
 }
 
 return 1;
+
+# Only hostnames, ip:port and protocol numbers may reach the shell (blocks command injection).
+sub qsafe { my $v = shift; return (defined $v && $v =~ /\A[A-Za-z0-9.:-]+\z/) ? $v : q{""}; }
+1;

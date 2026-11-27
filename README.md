@@ -1,0 +1,79 @@
+# qxmon: q3mon and q4mon
+
+Web-based server browsers and monitors for **Quake 3** (q3mon v0.2a) and **Quake 4** (q4mon v2.4a), written in Perl CGI on top of [qstat](https://github.com/Unity-Technologies/qstat). They list servers from a master server, filter them by game type, map, mod or player, and show live details for a single server.
+
+## Author and license
+
+q3mon and q4mon were written by **slackX** ([dev1ance.net](http://www.dev1ance.net/), project home [qxmon.net](http://www.qxmon.net/)). Both sites are offline and the original downloads are no longer published anywhere, so this repository keeps a working copy alive.
+
+The original archives came with **no license file**; the README only says the software "is available for anyone who wants to use it". All rights remain with the original author. If you are slackX and want this repository changed or taken down, please open an issue.
+
+## History of this repository
+
+- **First commit:** the code as deployed on web.quakelive.fr since 2021, unmodified except for site configuration (server lists, cache paths).
+- **Later commits:** fixes for modern Perl and security, listed below.
+
+### Fixes (2026)
+
+- **Perl 5.12+ compatibility:** the parsers used `split(/,,/, $_)` in scalar or void context to fill `@_` implicitly. Perl removed that behaviour, so every query scanned the servers and then showed "NO SERVERS WERE FOUND". These calls are now `@_ = split(...)`.
+- **Command injection:** `q_master`, `q_master_search`, `q_protocol`, the favorites cookie and the spy server list were interpolated into the `qstat` shell command unchecked, so a crafted URL could run any command as the web server user. Every value now goes through `qsafe()` (in `*_includes/*-functions.pl`), which accepts only hostnames, `ip:port` and protocol numbers.
+- **Cache path:** `$browser_cache` points to the real cache directory under `html/`.
+
+### Known issues
+
+- Some request values (for example the map filter) are printed back into the page without HTML escaping, so crafted links can inject script into the page (XSS).
+- The pages reference long-gone services: Google Analytics `urchin.js`, Xfire, Qtracker, and some master servers.
+
+## Layout
+
+```
+q3mon/cgi-bin/   Perl scripts: q3mon-browser.pl, q3mon-spy.pl, q3mon-nm.pl, config, includes, bin/update_cachefile.pl
+q3mon/html/      static files served at /q3mon/: css, images, js, cache/
+q4mon/cgi-bin/   same for Quake 4 (config.pl, q4mon-*.pl)
+q4mon/html/      static files served at /q4mon/
+```
+
+The original install instructions are in `q3mon/html/README.txt` and `q4mon/html/README.txt`.
+
+## Installation (Debian/Ubuntu, Apache)
+
+1. **Install the dependencies:**
+   ```sh
+   sudo apt install apache2 qstat libcgi-pm-perl
+   sudo a2enmod cgid
+   ```
+   Debian's `qstat` package installs the binary as `/usr/bin/quakestat`. Set `$QstatPath` in the configs to wherever qstat is.
+
+2. **Copy the files:**
+   ```sh
+   sudo cp -r q3mon/cgi-bin /usr/lib/cgi-bin/q3mon
+   sudo cp -r q4mon/cgi-bin /usr/lib/cgi-bin/q4mon
+   sudo cp -r q3mon/html /var/www/html/q3mon
+   sudo cp -r q4mon/html /var/www/html/q4mon
+   ```
+   The scripts `require` their config from these absolute paths: `bin/update_cachefile.pl` uses `/usr/lib/cgi-bin/q[34]mon/...`. If you use other paths, change those `require` lines.
+
+3. **Edit `q3mon-config.pl` and `config.pl`:**
+   - `$QstatPath`;
+   - `$browser_cache`, e.g. `/var/www/html/q4mon/cache/cache_list`;
+   - the image, CSS and script URLs;
+   - your own server list (`@quake3servers` / `@quake4servers`).
+
+4. **Serve the static files** at `/q3mon` and `/q4mon` if they are not under your DocumentRoot:
+   ```apache
+   Alias /q3mon /var/www/html/q3mon
+   Alias /q4mon /var/www/html/q4mon
+   <Directory ~ "^/var/www/html/q[34]mon">
+       Options -Indexes
+       Require all granted
+   </Directory>
+   ```
+
+5. **Refresh the "Local Cache" list** with cron. Without it, the cached list goes stale.
+   ```
+   # /etc/cron.d/qmon-cache
+   */5 * * * *  root  /usr/bin/perl /usr/lib/cgi-bin/q4mon/bin/update_cachefile.pl >/dev/null 2>&1
+   */10 * * * * root  /usr/bin/perl /usr/lib/cgi-bin/q3mon/bin/update_cachefile.pl >/dev/null 2>&1
+   ```
+
+6. **Open** `/cgi-bin/q3mon/q3mon-browser.pl` and `/cgi-bin/q4mon/q4mon-browser.pl`.

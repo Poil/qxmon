@@ -44,7 +44,7 @@ $total_servers="0";
 foreach (@merged_list) {
     chomp;
     if (!$skip) {
-	if (split(/,,/,$_) && $_[0] eq "Q3M") {
+	if ((@_ = split(/,,/,$_)) && $_[0] eq "Q3M") {
 	    $total_servers=$total_servers + $_[2];
 	    $skip=1;
 	    next;

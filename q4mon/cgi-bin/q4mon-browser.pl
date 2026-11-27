@@ -442,7 +442,7 @@ if ($browser_func eq "GET NEW LIST" || $browser_func eq "SEARCH") {
 
     foreach (@query_results) {
 	if ($_) {
-	    if (split(/,,/,$_) && $_[0] eq "Q4S") {
+	    if ((@_ = split(/,,/,$_)) && $_[0] eq "Q4S") {
 		# Server Info
 		$temp_server_address=$_[1];
 		$server_address=$_[1];
@@ -470,7 +470,7 @@ if ($browser_func eq "GET NEW LIST" || $browser_func eq "SEARCH") {
 		} else {
 		    $temp_element_value="$server_address,,$server_hostname,,$server_map,,$server_maxplayers,,$server_currentplayers,,$server_ping,,";
 		}
-	    } elsif (split(/,,/,$_) && $_[0] =~ /^protocol=.*$/) {
+	    } elsif ((@_ = split(/,,/,$_)) && $_[0] =~ /^protocol=.*$/) {
 		# Server Rules
 		
 		# Reset some values which weren't preset in all point releases
@@ -835,7 +835,7 @@ print qq!
     !;
 
 foreach (@server_array_sorted) {
-    split(/,,/,$_);
+    @_ = split(/,,/,$_);
 
     #reset players_final
     $players_final="";

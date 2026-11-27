@@ -424,7 +424,7 @@ if ($browser_func eq "GET NEW LIST" || $browser_func eq "SEARCH") {
 
     foreach (@query_results) {
 	if ($_) {
-	    if (split(/,,/,$_) && $_[0] eq "Q3S" && $serverline) {
+	    if ((@_ = split(/,,/,$_)) && $_[0] eq "Q3S" && $serverline) {
 		# Server Info
 		$temp_server_address=$_[1];
 		$server_address=$_[1];
@@ -456,7 +456,7 @@ if ($browser_func eq "GET NEW LIST" || $browser_func eq "SEARCH") {
 		$rulesline="1";
 		$playersline="0";
 		next;
-	    } elsif (split(/,,/,$_) && $rulesline) {
+	    } elsif ((@_ = split(/,,/,$_)) && $rulesline) {
 		# Server Rules
 		# Reset vars
 		$sv_punkbuster = "0";
@@ -809,7 +809,7 @@ print qq!
     !;
 
 foreach (@server_array_sorted) {
-    split(/,,/,$_);
+    @_ = split(/,,/,$_);
 
     #reset players_final
     $players_final="";

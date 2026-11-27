@@ -125,7 +125,7 @@ foreach (@quake4servers) {
     ($si_numplayers,$si_maxplayers)="16";
     
     # Run qstat and split results into 3 groups
-    split(/\n/,`$QstatPath -R -P -carets -cn -tsw -q4s $_ -raw ,,`);
+    @_ = split(/\n/,`$QstatPath -R -P -carets -cn -tsw -q4s @{[qsafe($_)]} -raw ,,`);
       
     $GeneralLine = shift(@_);
     $RulesLine = shift(@_);
@@ -647,7 +647,7 @@ foreach (@quake4servers) {
 	    foreach (@PlayerLines) {
 		#name, ->score, ping, clan, slot, ->team;
 		$temp_rewrite_element = "";		
-		split(/,,/,$_);
+		@_ = split(/,,/,$_);
 		$rewrite_name="$_[0]";
 		$rewrite_score=$Player_Scores{$_[4]};
 		if (!$Player_Scores{$_[4]}) {
@@ -707,7 +707,7 @@ foreach (@quake4servers) {
 	    foreach (@PlayerLines) {
 		#name, ->score, ping, clan, slot, ->team;
 		$temp_rewrite_element = "";		
-		split(/,,/,$_);
+		@_ = split(/,,/,$_);
 		$rewrite_name="$_[0]";
 		$rewrite_score=$Player_Scores{$_[4]};
 		if (!$Player_Scores{$_[4]}) {

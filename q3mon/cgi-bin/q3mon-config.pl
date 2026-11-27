@@ -134,7 +134,7 @@ our $highlight_row_blue='#010191'; # when mouse is over
 # disable a local cache option in the drop down box.
 
 #our $browser_cache = ''; #USE THIS TO DISABLE
-our $browser_cache = '/var/www/q3mon/cache/cache_list';
+our $browser_cache = '/var/www/html/q3mon/cache/cache_list';
 
 # Custom message:
 # This is not required.  Text will be appended to the 'A Few Notes'

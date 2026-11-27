@@ -115,7 +115,7 @@ foreach (@quake3servers) {
     ($sv_currplayers,$sv_maxclients,$sv_privateclients,$sv_pubslots)="0";
 
     # Run qstat and split results into 3 groups
-    split(/\n/,`$QstatPath -R -P -carets -cn -tsw -q3s $_ -raw ,,`);
+    @_ = split(/\n/,`$QstatPath -R -P -carets -cn -tsw -q3s @{[qsafe($_)]} -raw ,,`);
     $GeneralLine = shift(@_);
     $RulesLine = shift(@_);
     @PlayerLines = @_;
